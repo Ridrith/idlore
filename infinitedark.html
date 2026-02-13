@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Darkness - System Cycle 4900 CE</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color Palette */
+            --primary-bg: #0a0a0f;
+            --secondary-bg: #12121a;
+            --accent-cyan: #00ffff;
+            --accent-red: #ff3366;
+            --accent-gold: #ffd700;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --text-dim: #606060;
+            --border-glow: rgba(0, 255, 255, 0.3);
+            --corruption-red: #8b0000;
+            --corruption-glow: rgba(139, 0, 0, 0.4);
+            
+            /* Typography */
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-accent: 'Cinzel', serif;
+            --font-decorative: 'Cinzel Decorative', cursive;
+            --font-narrative: 'EB Garamond', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Background Geometry */
+        .bg-geometry {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60%;
+            background: linear-gradient(to bottom, transparent, var(--accent-cyan), transparent);
+            opacity: 0.3;
+        }
+        
+        .frame-lines {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            pointer-events: none;
+        }
+        
+        .frame-lines::before,
+        .frame-lines::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .frame-lines::before {
+            top: 0;
+            left: 0;
+            border-top: 2px solid var(--accent-cyan);
+            border-left: 2px solid var(--accent-cyan);
+        }
+        
+        .frame-lines::after {
+            bottom: 0;
+            right: 0;
+            border-bottom: 2px solid var(--accent-cyan);
+            border-right: 2px solid var(--accent-cyan);
+        }
+        
+        .corner-accent {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+        
+        .corner-accent.top-left { top: 0; left: 0; }
+        .corner-accent.top-right { top: 0; right: 0; }
+        .corner-accent.bottom-left { bottom: 0; left: 0; }
+        .corner-accent.bottom-right { bottom: 0; right: 0; }
+        
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--text-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            letter-spacing: 0.2em;
+            color: var(--accent-cyan);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+        
+        .hero-description {
+            font-family: var(--font-narrative);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 800px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+        
+        /* Section */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-cyan), transparent);
+            margin: 4rem 0;
+            position: relative;
+        }
+        
+        .section-divider::before {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            background: var(--primary-bg);
+            padding: 0 1rem;
+        }
+        
+        /* Tech Card */
+        .tech-card {
+            background: linear-gradient(135deg, rgba(18, 18, 26, 0.8), rgba(18, 18, 26, 0.4));
+            border: 1px solid var(--border-glow);
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tech-card::before,
+        .tech-card::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .tech-card::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid var(--accent-cyan);
+            border-left: 2px solid var(--accent-cyan);
+        }
+        
+        .tech-card::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid var(--accent-cyan);
+            border-right: 2px solid var(--accent-cyan);
+        }
+        
+        .tech-card h2 {
+            font-family: var(--font-accent);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--accent-cyan);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .tech-grid-item h3 {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .tech-grid-item p {
+            font-family: var(--font-narrative);
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        
+        /* Corruption Box */
+        .corruption-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(139, 0, 0, 0.05));
+            border: 1px solid var(--corruption-red);
+            border-left: 4px solid var(--corruption-red);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .corruption-box::before {
+            content: '⚠ SECURITY ALERT';
+            position: absolute;
+            top: -12px;
+            left: 1rem;
+            background: var(--primary-bg);
+            padding: 0 0.5rem;
+            color: var(--corruption-red);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+        }
+        
+        .corruption-box p {
+            font-family: var(--font-narrative);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Visual Data Image */
+        .visual-data {
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .visual-data img {
+            width: 100%;
+            height: auto;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .visual-data figcaption {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-align: center;
+            margin-top: 1rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .visual-data.corruption-tagged img {
+            border-color: var(--corruption-red);
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.4);
+        }
+        
+        /* Node Card Grid */
+        .node-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .node-card {
+            background: linear-gradient(135deg, rgba(18, 18, 26, 0.9), rgba(18, 18, 26, 0.6));
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .node-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .node-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 15px;
+            height: 15px;
+            border-top: 2px solid var(--accent-cyan);
+            border-left: 2px solid var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+        
+        .node-card:hover::before {
+            width: 25px;
+            height: 25px;
+        }
+        
+        .node-card h3 {
+            font-family: var(--font-accent);
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .node-card.cyan-theme h3 { color: var(--accent-cyan); }
+        .node-card.silver-theme h3 { color: #c0c0c0; }
+        .node-card.red-theme h3 { color: var(--corruption-red); }
+        .node-card.gold-theme h3 { color: var(--accent-gold); }
+        
+        .status-pill {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .status-ok {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+        
+        .status-warn {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+            border: 1px solid #ffa500;
+        }
+        
+        .status-fail {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+            border: 1px solid #ff0000;
+        }
+        
+        .node-card p {
+            font-family: var(--font-narrative);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 0.8s ease forwards;
+        }
+        
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .reveal:nth-child(1) { animation-delay: 0.1s; }
+        .reveal:nth-child(2) { animation-delay: 0.2s; }
+        .reveal:nth-child(3) { animation-delay: 0.3s; }
+        .reveal:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .tech-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .node-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-geometry">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(0,255,255,0.05)" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
+    <div class="grid-overlay"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="frame-lines">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent bottom-right"></div>
+        </div>
+        
+        <h1 class="hero-title">INFINITE DARKNESS</h1>
+        <p class="hero-subtitle">System Cycle 4900 CE // SCAS Restricted Archive</p>
+        <p class="hero-description">
+            The year is somewhere past 4900 CE, though the exact date depends on which calendar you trust and which faction printed it. Humanity clawed its way to the stars through the D-Engine and the Jump Lanes, only to find the silence waiting with teeth bared. The New Earth Government collapsed. The Red War burned. The Exodus scattered us across the void. What remains is the Sovereign Compact of Allied Systems—a bureaucratic fiction stretched thin over corporate fiefdoms, alien enclaves, and the ever-encroaching corruption known as The Creep. Civilization is a web of dependencies. Pull one thread, and entire sectors go dark. This is not the future humanity dreamed of. This is the future it earned.
+        </p>
+    </section>
+    
+    <div class="container">
+        <!-- System Overview Section -->
+        <section>
+            <div class="tech-card reveal">
+                <h2>System Overview</h2>
+                <p style="font-family: var(--font-narrative); font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
+                    The Sovereign Compact of Allied Systems maintains order across known space—on paper. In practice, the Compact is a skeleton held upright by corporate muscle. The Interstellar Commerce Directorate governs from Meridian Station, but everyone knows the ICD is a captured institution, its board appointed by an Assembly lobbied by the very corporations it claims to regulate. The circle is elegant in its completeness.
+                </p>
+                
+                <div class="tech-grid">
+                    <div class="tech-grid-item">
+                        <h3>The Void</h3>
+                        <p>Travel between stars relies on the D-Engine—a gravitational manipulation drive that enables faster-than-light transit through Jump Lanes. The 217 Gates of the Threshold Transit Authority control all legal FTL traffic. An FTL collision at speed produces destructive force on a planetary scale; we learned this the hard way. Jump Lanes are regulated corridors, monitored by the Compact Vanguard. You may wait days, weeks, or months for a departure window. Astrogation—manual coordinate calculation—commands extraordinary compensation. It is also illegal in Compact space.</p>
+                    </div>
+                    <div class="tech-grid-item">
+                        <h3>The Silence</h3>
+                        <p>Humanity is not alone. The Myaicor are straightforward traders who value integrity and violence in equal measure. The Mutuwa possess collective memory that predates their first contact with us—no written history, only shared consciousness. The Nantak practice biological caste engineering so extensive their own genome is a rough draft. The Velkoci are so advanced their off-world representatives are biological constructs piloted by planetary consciousness. We were not greeted. We were found. We found ruins older than our species. We found silence. We found each other. The coexistence is uneasy, transactional, and total.</p>
+                    </div>
+                </div>
+                
+                <div class="corruption-box">
+                    <p><strong>THE CREEP:</strong> A mutagenic phenomenon of uncertain origin that fuses organic tissue with inorganic material. Metal bonds with bone. Circuitry threads through neural pathways. Early-stage infection presents as metallic skin discoloration and subcutaneous growths—warm, faintly magnetic. Late-stage restructures the body wholesale into hybrid organisms. Sometimes subjects retain cognition and develop new capabilities. Sometimes they don't. The Creep spreads slowly, unevenly, but it spreads. Quarantines are failing. Containment is a polite fiction. It grows in the silence between stars. Some say it has purpose. Some say it <em>is</em> purpose.</p>
+                </div>
+                
+                <figure class="visual-data">
+                    <img src="images/ridrith_Science_fiction_church_interior_concept_art_rough_sketc_f4c24c50-8e4d-466c-b173-e30161b1911c_upscayl_4x_remacri.jpg" alt="Meridian Station ICD Administrative Core">
+                    <figcaption>Fig 1.A: Meridian Station — ICD Administrative Core // Compact Space</figcaption>
+                </figure>
+            </div>
+        </section>
+        
+        <div class="section-divider"></div>
+        
+        <!-- Colony Status / Galactic Territories -->
+        <section>
+            <h2 style="font-family: var(--font-accent); font-size: 2.5rem; color: var(--accent-cyan); text-align: center; margin-bottom: 3rem; letter-spacing: 0.1em;">Galactic Territories</h2>
+            
+            <div class="node-grid">
+                <div class="node-card reveal">
+                    <h3>Core Worlds</h3>
+                    <span class="status-pill status-ok">STABLE</span>
+                    <p>The heart of Compact civilization. Heavily governed arcologies, clean infrastructure, abundant resources. Pinnacle Trust and Ouroboros Group hold dominant influence here. Population density strains orbital capacity. If you have money, a Core World is your destination. The surveillance is total but invisible. Ouroboros PID chips track every transaction, every movement. It is safe, sterile, and suffocating. Safety regulations are enforced. Employment contracts are ironclad. The streets are clean because someone is paid to keep them that way. The Core Worlds are what humanity imagined when it dreamed of the stars. That should worry you.</p>
+                </div>
+                
+                <div class="node-card reveal">
+                    <h3>Frontier Worlds</h3>
+                    <span class="status-pill status-warn">CONTESTED</span>
+                    <p>The bleeding edge. Corporate mining operations gouge minerals from barren moons. Failed terraforming projects leave corrugated-metal settlements clinging to hostile atmospheres. Ahiti Ascendancy and Second Dawn Collective operate heavily here—the former with no ethical pretense, the latter with the galaxy's most improbable success story. Safety regulations are suggestions. Employment contracts are negotiable until enforcement becomes inconvenient. Frontier worlds attract settlers, opportunists, and those seeking escape from Core World law. The corporations are increasing their presence. The distinction between governance and ownership grows thinner with each charter revision.</p>
+                </div>
+                
+                <div class="node-card reveal">
+                    <h3>The Fringe</h3>
+                    <span class="status-pill status-fail">LAWLESS</span>
+                    <p>Beyond Compact authority. Legionnaire warlords carve territories from mining operations. Maverick fleets run contraband through unmonitored space. Black Spire cults worship things that predate human understanding. The Creep is most active here—quarantine zones bleed into inhabited sectors, and no one maintains the cordons. Regency space borders the Fringe; their ships do not cross. Morgue Ships—ancient vessels retrofitted for cryogenic transport—carry the desperate, the broke, and the hunted. The Fringe is where you go when nowhere else will have you. It is also where fortunes are made, if you survive long enough to spend them.</p>
+                </div>
+                
+                <div class="node-card reveal">
+                    <h3>Corp Space</h3>
+                    <span class="status-pill status-warn">CONTROLLED</span>
+                    <p>Systems under direct corporate governance, where your employer is your landlord, your banker, and your legal system. NuEarth answers to Ouroboros. Jashem is ruled by the Ahiti Ascendancy's hereditary quorum. Elysium belongs to Threshold Transit. These are Corp Towns scaled to planetary infrastructure. Corporate charters supersede Compact law. Violations result in contract termination—which means loss of housing, medical coverage, and transit privileges. Entire generations are born, work, and die within a single corporation's jurisdiction. The relationship is total. The Compact pretends not to notice. The ICD files reports no one reads. Corp Space is the logical endpoint of every efficiency optimization. It works until it doesn't.</p>
+                </div>
+            </div>
+        </section>
+        
+        <figure class="visual-data corruption-tagged" style="margin: 4rem 0;">
+            <img src="images/ridrith_Dark_fantasy_eldritch_textures_dark_fantasy_horror_grim_008f2066-8e82-4d98-95b0-0476ea41b733_upscayl_2x_realesrgan-x4plus-anime.png" alt="Fringe Settlement Quarantine">
+            <figcaption>Fig 2.B: Fringe Settlement — Sector Quarantine Active // [CREEP_CONTAMINATION]</figcaption>
+        </figure>
+        
+        <div class="section-divider"></div>
+        
+        <!-- Technology & Transhumanism -->
+        <section>
+            <div class="tech-card reveal">
+                <h2>Technology & Transhumanism</h2>
+                <p style="font-family: var(--font-narrative); font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
+                    Cybernetics are common, cold, and often rented. Visible augmentation signals economic desperation rather than choice—quality replacements look human. Iron Meridian manufactures military-grade chrome: limbs that withstand ballistic impact, neural interfaces that process fire-control data in real time, sensory suites that exceed baseline human capacity by orders of magnitude. Soma Clinical makes the beautiful, civilian variety—cosmetic work for the wealthy, longevity services for those who can afford indefinite extension. Helix Veritas rewrites the genome itself, making evolution look like a rough draft. The line between tool and flesh blurs. The question is not whether augmentation changes you. The question is who owns the changes.
+                </p>
+                
+                <div class="tech-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                    <div class="tech-grid-item">
+                        <h3>Wetware & Neural Links</h3>
+                        <p>Neural interfaces enable direct data injection into the brain—coordinates, schematics, threat assessments. Military augments from Iron Meridian process battlefield telemetry faster than conscious thought. Soma Clinical sells cosmetic neural enhancements to executives who need competitive advantage. Hacking a neural link leaves victims lobotomized or trapped in cognitive loops. Psionics—the ability to read objects psychometrically or influence sentient minds—remains classified as both physical and psychological threat. The mechanism is unknown. The Velkoci claim it's technology. The Nantak breed for it. The Mutuwa say nothing, which is the most telling response of all. One thing is certain: sustained psionic activity exacts a cost. The user pays it, willingly or not.</p>
+                    </div>
+                    <div class="tech-grid-item">
+                        <h3>Gene-Sculpting</h3>
+                        <p>Helix Veritas is the galaxy's foremost authority on genetic modification and bio-engineering. Gene therapies extend lifespans, cure hereditary defects, enhance cognition. Bio-engineered organisms perform tasks too dangerous or tedious for humans. Designer traits—enhanced strength, accelerated healing, improved neural plasticity—are available to those with sufficient credit. The Nantak have practiced biological caste engineering for millennia; their laborer and scholar castes share a genome the way a wolf and a dog share ancestry. Humanity's most ambitious attempt at biological redesign is still catching up. Helix Veritas operates under medical confidentiality. What they do on populations that cannot meaningfully consent remains a matter of speculation and leaked documentation.</p>
+                    </div>
+                    <div class="tech-grid-item">
+                        <h3>The Creep</h3>
+                        <p>The living corrosion. Not a disease. Not a weapon. Something older. The Creep exhibits too much functional coherence, too much apparent purpose to be biological accident. Theories range from viral nanotech to alien bioweapon to natural process humanity lacks the framework to comprehend. What is known: it spreads through contact, environmental exposure, and mechanisms still under study. Infected technology fuses with organic tissue. Machinery grows veins. Flesh develops circuitry. The boundary between living and constructed collapses. Quarantine protocols exist. They are not sufficient. The Creep is spreading—slowly, unevenly, but spreading. Some infected retain cognition, develop capabilities beyond baseline human. Others do not. Containment is theater. The real question is whether it can be reversed, and whether anyone with the answer is willing to share it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="section-divider"></div>
+        
+        <!-- Power Blocs -->
+        <section>
+            <h2 style="font-family: var(--font-accent); font-size: 2.5rem; color: var(--accent-cyan); text-align: center; margin-bottom: 3rem; letter-spacing: 0.1em;">Power Blocs</h2>
+            
+            <div class="node-grid">
+                <div class="node-card cyan-theme reveal">
+                    <h3>Sovereign Compact of Allied Systems</h3>
+                    <p>The SCAS—pronounced "scathe" by those who live under it—is a federated governance council established after Earth's collapse. The Compact Assembly passes resolutions. The Compact Vanguard patrols Jump Lanes and enforces trade law. The Interstellar Commerce Directorate regulates corporate activity from Meridian Station. On paper, the Compact is the single most powerful political entity in the galaxy. In practice, it is a skeleton held upright by corporate investment. The ICD's board is appointed by the Assembly, which is lobbied by the corporations the ICD regulates. Compact fleets are formidable, but corporations fund their construction. The legal fiction of governance persists because it serves everyone's interests. The Compact provides legitimacy. The corporations provide everything else. The relationship is symbiotic, in the way that a pilot fish and a shark are symbiotic. Everyone knows which one has the teeth.</p>
+                </div>
+                
+                <div class="node-card silver-theme reveal">
+                    <h3>The Regency</h3>
+                    <p>An authoritarian feudal structure governed by hereditary nobility, rooted in Earth's colonial past. The Regency maintains strict military discipline, controlled information networks, and a throne world that serves as the symbolic and administrative center of power. Their citizens are subjects, not voters. Regency space borders the Fringe but does not extend into it—their fleets do not cross the boundary. Internal upheaval is currently threatening stability: a synthetic plague has triggered civil conflict, and rival factions within Regency territory are poised to exploit the chaos. The Compact maintains an uneasy truce with the Regency. Neither side wants open war. Neither side trusts the other's intentions. The balance holds because the cost of breaking it is too high. For now.</p>
+                </div>
+                
+                <div class="node-card red-theme reveal">
+                    <h3>Legionnaires</h3>
+                    <p>Warlord factions that carved territories from the Fringe after the Exodus. Some maintain order and offer protection to settlements in exchange for tribute. Others are indistinguishable from piracy. The Legionnaires of the Seven—the most prominent faction—are quarantined in a region called the Dredges. They originated from early space colonization efforts and maintained cultural separation for millennia. Xenophobic, fiercely independent, and greedily expansionist, they control mining operations and outlying settlements through force. Their internal culture is opaque. They regard the rest of humanity with open hostility. They offer mercenary services to the highest bidder and accept contracts without moral consideration. Compact Vanguard patrols avoid Legionnaire space. Enforcement is impossible. Containment is the best-case scenario.</p>
+                </div>
+                
+                <div class="node-card cyan-theme reveal">
+                    <h3>Mavericks</h3>
+                    <p>Independent operators with no organizational coherence, no claim to territory, and no unified ideology. Mavericks are free crews, smugglers, merchants, and explorers who operate outside faction allegiance. They seize control of mining operations through opportunistic strikes. They run contraband through unmonitored Jump Lanes. They are suspected—correctly—of sabotaging Compact installations when the pay is sufficient. Mavericks represent the truest expression of individual agency in the galaxy. They are also the most vulnerable. No faction protects them. No charter grants them legitimacy. They survive on skill, luck, and willingness to take contracts no one else will touch. The Compact considers them a nuisance. The corporations consider them a resource. The Legionnaires consider them prey. Mavericks consider survival a full-time occupation.</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="section-divider"></div>
+        
+        <section style="text-align: center; padding: 4rem 0;">
+            <p style="font-family: var(--font-narrative); font-size: 1.2rem; font-style: italic; color: var(--text-dim); max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                "There is a place past the edge of every star chart where the signal drops out and the autopilot gives you nothing but a slow, idiot blink. The navigators call it the Infinite Dark. It is not empty. It has never been empty. We simply lacked the instrumentation to know what was looking back."
+            </p>
+            <p style="font-family: var(--font-body); font-size: 0.9rem; color: var(--text-dim); margin-top: 1rem; letter-spacing: 0.1em;">
+                — Commander Elias Vohn, last recorded transmission, 4917 CE
+            </p>
+        </section>
+    </div>
+    
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+</body>
+</html>
